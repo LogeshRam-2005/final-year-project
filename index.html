@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>College Management System</h1>
+        <nav>
+            <button id="registerBtn">Register</button>
+            <button id="loginBtn">Login</button>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+            <span id="userInfo"></span>
+        </nav>
+    </header>
+    <main>
+        <div id="registerSection" style="display:none;">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="text" id="regUsername" placeholder="Username" required>
+                <input type="password" id="regPassword" placeholder="Password" required>
+                <select id="regRole">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit">Register</button>
+            </form>
+            <button id="backToLogin">Back to Login</button>
+        </div>
+        <div id="loginSection">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <select id="role">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <div id="appSection" style="display:none;">
+            <nav id="appNav">
+                <button id="timetableBtn">Timetable Schedule</button>
+                <button id="leaveBtn">Leave Application</button>
+            </nav>
+            <div id="timetableSection" style="display:none;">
+                <h2>Timetable Schedule</h2>
+                <div id="timetableControls">
+                    <button id="addSubjectBtn">Add Subject</button>
+                    <button id="removeSubjectBtn">Remove Subject</button>
+                    <button id="addTeacherBtn">Add Teacher</button>
+                    <button id="addSlotBtn">Add Slot</button>
+                    <button id="removeSlotBtn">Remove Slot</button>
+                    <button id="autoGenerateBtn">Auto Generate</button>
+                    <button id="newTimetableBtn">New Timetable</button>
+                    <button id="exportBtn">Export as PDF</button>
+                </div>
+                <div id="timetableGrid"></div>
+                <div id="subjectList"></div>
+            </div>
+            <div id="leaveSection" style="display:none;">
+                <h2>Leave Application Portal</h2>
+                <div id="leaveForm">
+                    <h3>Apply for Leave</h3>
+                    <form id="leaveRequestForm">
+                        <input type="date" id="startDate" min="" required>
+                        <input type="date" id="endDate" min="" required>
+                        <textarea id="reason" placeholder="Reason" required></textarea>
+                        <button type="submit">Submit Request</button>
+                    </form>
+                </div>
+                <div id="leaveStatus">
+                    <h3>Your Leave Requests</h3>
+                    <ul id="leaveList"></ul>
+                </div>
+                <div id="adminLeave" style="display:none;">
+                    <h3>Pending Leave Requests</h3>
+                    <ul id="pendingLeaves"></ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script src="timetable.js"></script>
+    <script src="leave.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
